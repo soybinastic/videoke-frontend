@@ -106,10 +106,10 @@ export function RoomPage() {
           <HostControls roomCode={room.code} />
 
           <div className="glass-panel rounded-2xl p-4">
-            <ParticipantsList roomCode={room.code} participants={room.participants} />
+            <ParticipantsList roomCode={room.code} participants={room.participants ?? []} />
           </div>
 
-          <VoiceChat participants={room.participants} />
+          <VoiceChat participants={room.participants ?? []} />
         </aside>
       </main>
     </div>

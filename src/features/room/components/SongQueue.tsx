@@ -5,10 +5,10 @@ import type { QueueItem } from "@/features/room/types";
 
 interface SongQueueProps {
   roomCode: string;
-  items: QueueItem[];
+  items?: QueueItem[];
 }
 
-export function SongQueue({ roomCode, items }: SongQueueProps) {
+export function SongQueue({ roomCode, items = [] }: SongQueueProps) {
   const { sessionId, isHost, syncFromRoom } = useRoomStore();
 
   const removeMutation = useMutation({
