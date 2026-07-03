@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-body: "Outfit", sans-serif;
+  --color-party-bg: #0a0612;
+  --color-party-surface: rgba(255, 255, 255, 0.04);
+  --color-party-border: rgba(255, 255, 255, 0.08);
+  --color-party-pink: #ff2d95;
+  --color-party-purple: #7b2ff7;
+  --color-party-cyan: #00f5d4;
+  --color-party-gold: #ffd60a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-party-bg);
+  color: #f0eef5;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) scale(1.4);
+  }
+}
+
+@keyframes applause-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 45, 149, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(123, 47, 247, 0.5);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float-up {
+  animation: float-up 2.5s ease-out forwards;
+}
+
+.animate-applause {
+  animation: applause-burst 2s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.party-gradient-bg {
+  background: linear-gradient(
+    135deg,
+    #0a0612 0%,
+    #1a0a2e 25%,
+    #0d1b2a 50%,
+    #1a0a2e 75%,
+    #0a0612 100%
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+.glass-panel {
+  background: var(--color-party-surface);
+  border: 1px solid var(--color-party-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glow-text {
+  background: linear-gradient(90deg, var(--color-party-pink), var(--color-party-purple), var(--color-party-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  @apply px-6 py-3 rounded-2xl font-medium transition-all duration-200;
+  background: linear-gradient(135deg, var(--color-party-pink), var(--color-party-purple));
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(255, 45, 149, 0.35);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  @apply px-4 py-2 rounded-xl font-medium transition-all duration-200;
+  background: var(--color-party-surface);
+  border: 1px solid var(--color-party-border);
+  color: #f0eef5;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 45, 149, 0.4);
+  background: rgba(255, 45, 149, 0.08);
+}
+
+.input-field {
+  @apply w-full px-4 py-3 rounded-xl outline-none transition-all duration-200;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-party-border);
+  color: #f0eef5;
+}
+
+.input-field:focus {
+  border-color: var(--color-party-pink);
+  box-shadow: 0 0 0 3px rgba(255, 45, 149, 0.15);
+}
+
+.input-field::placeholder {
+  color: rgba(240, 238, 245, 0.35);
+}
